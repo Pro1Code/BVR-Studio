@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BVR Studio</title>
+<meta name="claude:search" content="Sitio web de BVR Studio, un estudio digital en Lima que vende páginas web a medida, tiendas online, sistemas para negocios como CevichePOS, paneles de ventas y apps para clientes. Página oscura estilo plano de arquitecto con mockups 3D de laptops y celulares, planes y preguntas frecuentes. Landing page de agencia web.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="BVR Studio: páginas web, tiendas online, sistemas y apps para negocios en Perú. Cotiza gratis por WhatsApp.">
+<meta property="og:title" content="BVR Studio · Webs y sistemas para negocios">
+<meta property="og:description" content="Páginas web, tiendas online, sistemas de caja e inventario y apps para tus clientes. Lima, Perú.">
+<meta property="og:image" content="https://bvr-studio.com/assets/img/hero.webp">
+<meta property="og:url" content="https://bvr-studio.com/">
+<link rel="icon" href="assets/img/logo-bvr.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo-bvr-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* Layout: plano de arquitecto. Fondo azul plano con retícula, anotaciones en mono tipo cota, un solo acento ámbar de resaltador. */
+:root{
+  --ink:#0C1626; --ink-2:#112038; --ink-3:#182B49;
+  --line:rgba(150,180,230,.13); --line-2:rgba(150,180,230,.26);
+  --paper:#EAF0F8; --muted:#93A6C2;
+  --signal:#FFC24B; --signal-ink:#1C1404;
+  --wa:#25D366;
+  --f-display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1200px; --r:20px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+.mono{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:var(--f-body);transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--signal);color:var(--signal-ink)}
+.btn-ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-ghost:hover{background:var(--ink-3)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.brand img{width:46px;height:46px;border-radius:50%}
+footer .brand img{width:56px;height:56px}
+.brand .wm span{color:var(--muted);font-weight:600}
+.links{display:flex;gap:28px;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--paper)}
+.nav .btn{padding:11px 18px;font-size:15px}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);color:var(--paper);border-radius:10px;padding:9px 12px;font:600 14px var(--f-body);cursor:pointer}
+@media(max-width:960px){
+  .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink-2);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  .links.open{display:flex}
+  .links a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px;color:var(--paper)}
+  .menu-btn{display:block}
+  .nav .btn-primary{display:none}
+}
+
+/* hero */
+.hero{padding-block:64px 40px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:1000px){.hero-grid{grid-template-columns:.92fr 1.3fr;gap:8px}}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;margin:18px 0 22px}
+.hero h1 mark{background:none;color:var(--signal);position:relative;white-space:nowrap}
+.hero h1 mark::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.12em;background:var(--signal);opacity:.35;border-radius:4px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:var(--muted);padding:0;list-style:none}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--signal)}
+.figure{position:relative;min-width:0}
+.figure img{width:100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+.dim{position:absolute;font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dim::before,.dim::after{content:"";height:1px;flex:1;background:var(--line-2)}
+.dim-top{left:6%;right:6%;top:-6px}
+.cap{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* secciones */
+section{position:relative}
+.sec{padding-block:88px}
+.sec-head{display:grid;gap:16px;max-width:760px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+.sec-head p{color:var(--muted);font-size:18px;max-width:40em}
+.tag-line{display:flex;align-items:center;gap:12px}
+.tag-line::after{content:"";height:1px;width:80px;background:var(--line-2)}
+
+/* servicios */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.svc{background:var(--ink);padding:30px 28px 32px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:background .2s}
+.svc:hover{background:var(--ink-2)}
+.svc .ic{width:48px;height:48px;border-radius:12px;background:var(--ink-3);display:grid;place-items:center;color:var(--signal)}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-size:24px;font-weight:700}
+.svc p{color:var(--muted);font-size:16px}
+.svc .for{margin-top:auto;padding-top:10px;font-family:var(--f-mono);font-size:12px;color:var(--paper);opacity:.75}
+
+/* bloques destacados */
+.feature{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;padding-block:56px;border-top:1px dashed var(--line-2)}
+@media(min-width:960px){.feature{grid-template-columns:1fr 1.25fr;gap:56px}.feature.flip .feature-text{order:2}}
+.feature-text{display:grid;gap:18px;min-width:0}
+.feature h3{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.feature p{color:var(--muted)}
+.checks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}
+.checks li::before{content:"";width:20px;height:20px;margin-top:3px;border-radius:6px;background:var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1404' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.product{display:inline-flex;align-items:center;gap:12px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:14px;padding:10px 16px 10px 10px;justify-self:start}
+.product svg{width:40px;height:40px;flex:none}
+.product b{display:block;font-family:var(--f-display);font-size:18px}
+.product small{color:var(--muted);font-size:13px}
+
+/* rubros */
+.rubros{display:flex;flex-wrap:wrap;gap:10px}
+.rubros span{padding:12px 18px;border-radius:99px;border:1px solid var(--line-2);font-weight:500;background:var(--ink)}
+
+/* proceso */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:"0" counter(s);font-family:var(--f-mono);color:var(--signal);font-size:14px}
+.steps b{font-family:var(--f-display);font-size:21px;font-weight:700}
+.steps span{color:var(--muted);font-size:15px}
+
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line-2);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column;gap:16px;background:var(--ink)}
+.plan.hot{background:var(--paper);color:#0C1626;border-color:var(--paper)}
+.plan.hot p,.plan.hot li{color:#33445e}
+.plan .kind{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.plan.hot .kind{color:#6b5310}
+.plan h3{font-size:30px;font-weight:800}
+.plan p{color:var(--muted);font-size:15px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--signal)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot .btn-primary{background:#0C1626;color:var(--signal)}
+.badge{align-self:flex-start;background:var(--signal);color:var(--signal-ink);font-weight:700;font-size:12px;padding:5px 10px;border-radius:99px}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+details{border:1px solid var(--line-2);border-radius:16px;background:var(--ink);overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--signal);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px 22px;color:var(--muted)}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:1fr;gap:28px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:28px;padding:clamp(24px,4vw,56px)}
+@media(min-width:960px){.contact{grid-template-columns:1fr 1fr;gap:56px}}
+.contact h2{font-size:clamp(34px,4.4vw,54px);font-weight:800}
+.contact .info{display:grid;gap:18px;align-content:start;min-width:0}
+.contact .info p{color:var(--muted)}
+.line-item{display:grid;gap:2px}
+.line-item b{font-size:20px;font-family:var(--f-display);word-break:break-word}
+form{display:grid;gap:14px;min-width:0}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{width:100%;background:var(--ink);border:1px solid var(--line-2);border-radius:12px;padding:14px 14px;color:var(--paper);font:400 16px var(--f-body)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:1px;border-color:transparent}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+form .btn{justify-content:center}
+.fine{font-size:13px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-block:36px 48px;margin-top:88px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+.foot a{text-decoration:none}
+
+.wa-float{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.35);transition:transform .15s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:32px;height:32px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="BVR Studio, inicio"><img src="assets/img/logo-bvr.svg" alt="Logo de BVR Studio" width="46" height="46"><span class="wm">bvr<span>/studio</span></span></a>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#planes">Planes</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-primary wa-link" href="https://wa.me/51943373206?text=Hola%20BVR%20Studio%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">Cotizar gratis</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">Menú</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">// Estudio digital · Lima, Perú</div>
+        <h1>Tu negocio, con web y sistema <mark>propios.</mark></h1>
+        <p class="lead">Diseñamos páginas web, tiendas online, sistemas de caja e inventario y apps para tus clientes. Todo hecho a la medida de cómo trabaja tu negocio.</p>
+        <div class="ctas">
+          <a class="btn btn-primary wa-link" href="https://wa.me/51943373206?text=Hola%20BVR%20Studio%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Cotizar por WhatsApp</a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <ul class="ticks">
+          <li>Dominio y hosting incluidos</li>
+          <li>Pagos con Yape, Plin y tarjeta</li>
+          <li>Boletas y facturas SUNAT</li>
+        </ul>
+      </div>
+      <figure class="figure" style="margin:0">
+        <div class="dim dim-top">web · sistema · app</div>
+        <img src="assets/img/hero.webp" width="1600" height="1127" alt="Laptop con una tienda online, celular con una app de pedidos, panel de ventas y boleta electrónica de CevichePOS" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow tag-line">Servicios</div>
+        <h2>Todo lo digital que tu negocio necesita, en un solo lugar.</h2>
+        <p>Desde una página para que te encuentren en Google hasta el sistema con el que cobras, controlas tu stock y atiendes a tus clientes.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+          <h3>Páginas web a medida</h3>
+          <p>Diseño único para tu marca, rápido en celular y listo para aparecer en Google. Con botón de WhatsApp, mapa y formulario.</p>
+          <span class="for">restaurantes · clínicas · estudios · colegios</span>
+        </article>
+        <article class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+          <h3>Tiendas online</h3>
+          <p>Catálogo, carrito y pagos con Yape, Plin o tarjeta. Tú subes productos y precios desde un panel sencillo.</p>
+          <span class="for">ropa · calzado · accesorios · bodegas</span>
+        </article>
+        <article class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Sistemas para negocios</h3>
+          <p>Caja, mesas, pedidos, inventario y comprobantes electrónicos. Para que tu personal trabaje ordenado y sin papeles.</p>
+          <span class="for">uso interno del personal</span>
+        </article>
+        <article class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3>Apps para tus clientes</h3>
+          <p>Pedidos, reservas de citas, programa de puntos y seguimiento del delivery desde el celular de tu cliente.</p>
+          <span class="for">uso de tus clientes</span>
+        </article>
+        <article class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg></div>
+          <h3>Paneles y reportes</h3>
+          <p>Ve tus ventas del día, los productos que más salen y lo que está por agotarse, desde la PC o el celular.</p>
+          <span class="for">dueños y administradores</span>
+        </article>
+        <article class="svc">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Dominio, hosting y soporte</h3>
+          <p>Nos encargamos de tu dominio .com o .pe, correos con tu marca, copias de seguridad y cambios cuando los necesites.</p>
+          <span class="for">sin que te preocupes por lo técnico</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trabajos" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow tag-line">Lo que construimos</div>
+        <h2>Así se ve un proyecto de BVR Studio.</h2>
+        <p>Pantallas de muestra para que veas el nivel de diseño. Tu proyecto se hace con tu marca, tus colores y tus productos.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <div class="mono">01 / webs y tiendas</div>
+          <h3>Una web que vende mientras duermes.</h3>
+          <p>Tu catálogo siempre abierto, con fotos grandes, precios claros y el botón de WhatsApp a un toque. Se ve perfecta en celular, que es donde compran tus clientes.</p>
+          <ul class="checks">
+            <li>Carrito y pagos con Yape, Plin o tarjeta</li>
+            <li>Panel para subir productos, fotos y ofertas</li>
+            <li>Optimizada para Google y redes sociales</li>
+          </ul>
+        </div>
+        <figure style="margin:0" class="figure"><img src="assets/img/web.webp" width="1600" height="1146" loading="lazy" alt="Dos páginas web de muestra en perspectiva 3D: una tienda de ropa y una pollería, con una app de reservas"><figcaption class="cap">Diseños de muestra · tienda de ropa, pollería y app de reservas</figcaption></figure>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-text">
+          <div class="mono">02 / sistemas</div>
+          <div class="product">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12808A"/><path d="M12 30c8-10 22-12 34-4l8-6v20l-8-6c-12 8-26 6-34-4z" fill="#fff"/><circle cx="22" cy="28" r="2.6" fill="#0E3A43"/><path d="M8 46c8-5 16 5 24 0s16 5 24 0" stroke="#7BD389" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <div><b>CevichePOS</b><small>Sistema de caja para restaurantes</small></div>
+          </div>
+          <h3>El sistema que ordena tu restaurante.</h3>
+          <p>CevichePOS es nuestro sistema para cevicherías y restaurantes. El mozo toma el pedido en el celular, cocina lo recibe al instante y la caja cobra y emite el comprobante.</p>
+          <ul class="checks">
+            <li>Mapa de mesas por zonas: salón, terraza, segundo piso</li>
+            <li>Comandas del mozo directo a cocina</li>
+            <li>Boletas y facturas electrónicas enviadas a SUNAT</li>
+            <li>Carta y precios editables, acceso con PIN por usuario</li>
+          </ul>
+          <a class="btn btn-ghost wa-link" style="justify-self:start" href="https://wa.me/51943373206?text=Hola%2C%20quiero%20una%20demo%20de%20CevichePOS" target="_blank" rel="noopener">Pedir una demo de CevichePOS</a>
+        </div>
+        <figure style="margin:0" class="figure"><img src="assets/img/sistemas.webp" width="1600" height="1107" loading="lazy" alt="CevichePOS en una laptop con el mapa de mesas, la app del mozo en un celular y una boleta electrónica impresa"><figcaption class="cap">CevichePOS · caja, app del mozo y boleta electrónica</figcaption></figure>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <div class="mono">03 / paneles</div>
+          <h3>Tus números, claros y al día.</h3>
+          <p>Un panel que junta las ventas de todos tus locales. Sabes qué vendiste, qué se está acabando y cómo vas frente a la semana pasada, sin armar Excel a mano.</p>
+          <ul class="checks">
+            <li>Ventas por día, local y vendedor</li>
+            <li>Alertas de stock bajo antes de quedarte sin producto</li>
+            <li>Reportes que puedes exportar para tu contador</li>
+          </ul>
+        </div>
+        <figure style="margin:0" class="figure"><img src="assets/img/panel.webp" width="1600" height="1252" loading="lazy" alt="Monitor con un panel de ventas: ventas de la semana, gráfico por día, productos más vendidos e inventario crítico"><figcaption class="cap">Diseño de muestra · panel para una ferretería con 3 locales</figcaption></figure>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-text">
+          <div class="mono">04 / apps</div>
+          <h3>Tu negocio en el celular de tus clientes.</h3>
+          <p>Apps para que tus clientes pidan, reserven y acumulen puntos sin llamarte. Más pedidos, menos mensajes por responder.</p>
+          <ul class="checks">
+            <li>Pedidos y delivery con seguimiento</li>
+            <li>Reservas de citas con horarios libres en tiempo real</li>
+            <li>Programa de puntos para que vuelvan</li>
+          </ul>
+        </div>
+        <figure style="margin:0" class="figure"><img src="assets/img/apps.webp" width="1584" height="1300" loading="lazy" alt="Tres celulares con apps: reservas de barbería, pedidos con puntos y comandas de CevichePOS"><figcaption class="cap">Diseños de muestra · reservas, pedidos con puntos y app del mozo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="eyebrow tag-line">Para todo tipo de negocio</div>
+        <h2>Si tienes un negocio, tenemos algo para ti.</h2>
+      </div>
+      <div class="rubros">
+        <span>Restaurantes y cevicherías</span><span>Pollerías</span><span>Tiendas de ropa</span><span>Ferreterías</span><span>Bodegas y minimarkets</span><span>Barberías y salones</span><span>Clínicas y consultorios</span><span>Gimnasios</span><span>Colegios y academias</span><span>Inmobiliarias</span><span>Talleres</span><span>Emprendimientos de Instagram</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="proceso">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow tag-line">Cómo trabajamos</div>
+        <h2>De la idea a tu web publicada, paso a paso.</h2>
+        <p>Siempre sabes en qué va tu proyecto. Te mostramos avances y no publicamos nada sin tu visto bueno.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Conversamos</b><span>Nos cuentas tu negocio y lo que necesitas. La cotización es gratis.</span></li>
+        <li><b>Diseñamos</b><span>Te mostramos cómo se verá antes de programar nada.</span></li>
+        <li><b>Construimos</b><span>Programamos la web o el sistema y te enviamos avances.</span></li>
+        <li><b>Publicamos</b><span>Lo ponemos en línea con tu dominio y te enseñamos a usarlo.</span></li>
+        <li><b>Te acompañamos</b><span>Soporte, cambios y mejoras cuando tu negocio crezca.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="planes" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow tag-line">Planes</div>
+        <h2>Elige por dónde empezar.</h2>
+        <p>Cada negocio es distinto, así que el precio final depende de lo que necesites. Escríbenos y te enviamos la cotización el mismo día.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <span class="kind">Para que te encuentren</span>
+          <h3>Web Esencial</h3>
+          <p>Tu página profesional para mostrar tu negocio y recibir clientes.</p>
+          <ul><li>Hasta 5 secciones</li><li>Botón de WhatsApp y mapa</li><li>Dominio y hosting el primer año</li><li>Diseño adaptado a celular</li></ul>
+          <a class="btn btn-ghost wa-link" href="https://wa.me/51943373206?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Web%20Esencial" target="_blank" rel="noopener">Cotizar Web Esencial</a>
+        </article>
+        <article class="plan hot">
+          <span class="badge">El más pedido</span>
+          <span class="kind">Para vender en línea</span>
+          <h3>Tienda Online</h3>
+          <p>Todo lo de Web Esencial, más un catálogo con carrito y pagos.</p>
+          <ul><li>Productos ilimitados</li><li>Pagos con Yape, Plin y tarjeta</li><li>Panel para gestionar pedidos</li><li>Capacitación incluida</li></ul>
+          <a class="btn btn-primary wa-link" href="https://wa.me/51943373206?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Tienda%20Online" target="_blank" rel="noopener">Cotizar Tienda Online</a>
+        </article>
+        <article class="plan">
+          <span class="kind">Para operar mejor</span>
+          <h3>Sistema a medida</h3>
+          <p>Un sistema hecho para cómo trabaja tu negocio, para tu personal y tus clientes.</p>
+          <ul><li>Caja, inventario o reservas</li><li>Comprobantes electrónicos SUNAT</li><li>App para clientes opcional</li><li>Soporte mensual</li></ul>
+          <a class="btn btn-ghost wa-link" href="https://wa.me/51943373206?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20a%20medida" target="_blank" rel="noopener">Cotizar un sistema</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow tag-line">Preguntas frecuentes</div>
+        <h2>Lo que más nos preguntan.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>¿Cuánto demora hacer mi página web?</summary><p>Una web informativa suele estar lista en una a dos semanas. Una tienda online o un sistema toma más, según lo que necesites. Te damos la fecha exacta en la cotización.</p></details>
+        <details><summary>¿El dominio y el hosting están incluidos?</summary><p>Sí. Nos encargamos de registrar tu dominio (.com o .pe) y de dejar tu web publicada. Tú no tienes que configurar nada técnico.</p></details>
+        <details><summary>¿Puedo cambiar precios, fotos o productos yo mismo?</summary><p>Sí. Las tiendas y sistemas vienen con un panel fácil de usar, y te enseñamos a manejarlo. Si prefieres, nosotros hacemos los cambios por ti.</p></details>
+        <details><summary>¿El sistema emite boletas y facturas electrónicas?</summary><p>Sí. Nuestros sistemas de caja, como CevichePOS, emiten boletas y facturas y las envían a SUNAT a través de un proveedor autorizado.</p></details>
+        <details><summary>¿Cómo se paga?</summary><p>Puedes pagar por transferencia, Yape o Plin. Normalmente se paga una parte al empezar y el resto al entregar.</p></details>
+        <details><summary>¿Qué pasa después de que la web está publicada?</summary><p>Seguimos contigo. Ofrecemos soporte, copias de seguridad y mejoras para que tu web o sistema siga funcionando bien.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacto" style="padding-top:24px">
+    <div class="wrap">
+      <div class="contact">
+        <div class="info">
+          <div class="eyebrow">Contacto</div>
+          <h2>Cuéntanos de tu negocio.</h2>
+          <p>Escríbenos por WhatsApp o llena el formulario. Te respondemos con ideas y una cotización sin compromiso.</p>
+          <div class="line-item"><span class="mono">WhatsApp</span><b>+51 943 373 206</b></div>
+          <div class="line-item"><span class="mono">Correo</span><b>contacto@bvr-studio.com</b></div>
+          <div class="line-item"><span class="mono">Ubicación</span><b>Lima, Perú · atendemos a todo el país</b></div>
+        </div>
+        <form id="lead" novalidate>
+          <div class="row2">
+            <label for="f-nombre">Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej. Rosa Quispe"></label>
+            <label for="f-negocio">Tu negocio<input id="f-negocio" name="negocio" placeholder="Ej. Cevichería El Muelle"></label>
+          </div>
+          <label for="f-servicio">¿Qué necesitas?
+            <select id="f-servicio" name="servicio">
+              <option>Página web</option><option>Tienda online</option><option>Sistema para mi negocio</option><option>App para mis clientes</option><option>CevichePOS</option><option>Todavía no sé, quiero asesoría</option>
+            </select>
+          </label>
+          <label for="f-mensaje">Cuéntanos un poco más<textarea id="f-mensaje" name="mensaje" placeholder="Ej. Tengo una tienda de ropa en Gamarra y quiero vender por internet."></textarea></label>
+          <a class="btn btn-primary" id="lead-send" href="https://wa.me/51943373206" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <p class="fine">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#inicio"><img src="assets/img/logo-bvr.svg" alt="Logo de BVR Studio" width="56" height="56"><span class="wm">bvr<span>/studio</span></span></a>
+    <span>Páginas web, sistemas y apps para negocios · Lima, Perú</span>
+    <span>© <span id="yr">2026</span> BVR Studio</span>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="https://wa.me/51943373206?text=Hola%20BVR%20Studio%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+(function(){
+  var btn=document.getElementById('menu-btn'),links=document.getElementById('links');
+  btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Cerrar':'Menú';});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='Menú';}});
+  var f=document.getElementById('lead'),send=document.getElementById('lead-send');
+  function build(){
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var t='Hola BVR Studio, soy '+(v('f-nombre')||'—')+(v('f-negocio')?' de '+v('f-negocio'):'')+'. Me interesa: '+v('f-servicio')+'.'+(v('f-mensaje')?' '+v('f-mensaje'):'');
+    send.href='https://wa.me/51943373206?text='+encodeURIComponent(t);
+  }
+  f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',function(e){e.preventDefault();});build();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
