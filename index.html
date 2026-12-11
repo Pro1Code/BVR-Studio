@@ -117,6 +117,14 @@ footer .brand img{width:56px;height:56px}
   .nav .btn-primary{display:none}
 }
 
+.nav-ctas{display:flex;gap:10px;align-items:center}
+.btn-crear{background:rgba(255,194,75,.12);color:var(--signal);box-shadow:inset 0 0 0 1.5px rgba(255,194,75,.55)}
+.btn-crear:hover{background:rgba(255,194,75,.2)}
+.nav .btn-crear{padding:10px 15px}
+.crear-nota{margin-top:14px;font-size:15px;color:var(--muted)}.crear-nota b{color:var(--paper)}
+@media(max-width:960px){.nav{gap:10px}.nav-ctas{margin-left:auto}.nav .btn-crear{padding:9px 12px;font-size:14px}}
+@media(max-width:400px){.nav .btn-crear svg{display:none}.brand .wm{display:none}}
+
 /* hero */
 .hero{padding-block:64px 40px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
@@ -298,7 +306,8 @@ body[data-bg="retro"][data-scrim="on"] .bg-retro{filter:blur(6px) saturate(1.15)
       <a href="#faq">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn btn-primary wa-link" href="https://wa.me/51943373206?text=Hola%20BVR%20Studio%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">Cotizar gratis</a>
+    <div class="nav-ctas"><a class="btn btn-crear" href="/crear/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M12 13v4M10 15h4"/></svg>Mi Página Web</a>
+    <a class="btn btn-primary wa-link" href="https://wa.me/51943373206?text=Hola%20BVR%20Studio%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">Cotizar gratis</a></div>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">Menú</button>
   </div>
 </header>
@@ -321,8 +330,9 @@ body[data-bg="retro"][data-scrim="on"] .bg-retro{filter:blur(6px) saturate(1.15)
           <a class="btn btn-primary wa-link" href="https://wa.me/51943373206?text=Hola%20BVR%20Studio%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
             Cotizar por WhatsApp</a>
-          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          <a class="btn btn-crear" href="/crear/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M12 13v4M10 15h4"/></svg>Mi Página Web</a>
         </div>
+        <p class="crear-nota">¿Lo quieres ya? Con <b>Mi Página Web</b> armas la tuya gratis en minutos, sin código.</p>
         <ul class="ticks">
           <li>Dominio y hosting incluidos</li>
           <li>Pagos con Yape, Plin y tarjeta</li>
