@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BVR Studio</title>
+<link rel="icon" href="/assets/img/logo-bvr.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#0C1626;--paper:#EAF0F8;--muted:#93A6C2;--signal:#FFC24B;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.6 "Inter",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px;text-align:center}
+.c{display:grid;gap:16px;justify-items:center;max-width:460px}
+img{width:84px;height:84px}
+h1{font:800 clamp(30px,6vw,44px)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+p{margin:0;color:var(--muted)}
+a.b{display:inline-flex;padding:13px 20px;border-radius:12px;background:var(--signal);color:#1C1404;font-weight:700;text-decoration:none}
+a.s{color:var(--paper)}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--muted);border-right-color:transparent;animation:g .7s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="c" id="c"><div class="spin" aria-label="Cargando"></div></div>
+<script type="module">
+import { datos, USUARIO_RE } from '/assets/js/datos.js';
+import { generarHTML } from '/assets/js/generador.js';
+import { anuncioPara } from '/assets/js/anuncios.js';
+
+const c = document.getElementById('c');
+function noEncontrada(titulo, texto) {
+  const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+  document.title = 'Página no encontrada | BVR Studio';
+  c.innerHTML = `<img src="/assets/img/logo-bvr.svg" alt="BVR Studio"><h1>${titulo}</h1><p>${texto}</p><a class="b" href="/crear/">Crear mi página web gratis</a><a class="s" href="/">Ir a bvr-studio.com</a>`;
+}
+
+// Ruta real: Firebase Hosting entrega este archivo (con código 200) para bvr-studio.com/usuario/titulo/ (ver firebase.json).
+// Para pruebas locales también acepta ?p=/usuario/titulo/
+const ruta = new URLSearchParams(location.search).get('p') || location.pathname;
+const partes = decodeURIComponent(ruta).split('/').filter(Boolean);
+
+(async () => {
+  if (partes.length !== 2 || !USUARIO_RE.test(partes[0]) || !/^[a-z0-9-]{1,40}$/.test(partes[1]))
+    return noEncontrada('Esta página no existe', 'Revisa que la dirección esté bien escrita.');
+  if (!location.pathname.endsWith('/') && !location.search) { location.replace(location.pathname + '/' + location.hash); return; }
+  try {
+    const api = await datos();
+    const p = await api.publica(partes[0], partes[1]);
+    if (!p) return noEncontrada('Esta página no existe', 'Puede que su dueño la haya eliminado o cambiado de dirección.');
+    const html = generarHTML(p.cfg, { base: '', usuario: p.username, slug: p.slug, marca: true, anuncio: anuncioPara(p.username, p.slug) });
+    document.open(); document.write(html); document.close();
+  } catch (e) {
+    noEncontrada('No pudimos cargar la página', 'Revisa tu conexión a internet y vuelve a intentarlo.');
+  }
+})();
+</script>
+</body>
+</html>
