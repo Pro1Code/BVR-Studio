@@ -129,6 +129,8 @@ export function generarHTML(cfgIn, opts = {}) {
   const c = limpiar(cfgIn);
   const base = (opts.base || '').replace(/\/$/, '');
   const marca = opts.marca !== false;
+  // Anuncio (solo en páginas publicadas en bvr-studio.com): { cliente: 'ca-pub-…', bloque: '…', reportar: 'https://…' }
+  const ad = opts.anuncio && /^ca-pub-\d{16}$/.test(opts.anuncio.cliente) && /^\d{6,}$/.test(opts.anuncio.bloque) ? opts.anuncio : null;
   const P = paleta(c.color, c.tema);
   const F = FUENTES[c.fuente];
   const f = c.f;
@@ -240,6 +242,7 @@ export function generarHTML(cfgIn, opts = {}) {
 <meta property="og:title" content="${N}">
 <meta property="og:description" content="${esc((c.eslogan || c.descripcion).slice(0, 155))}">
 <meta name="generator" content="BVR Studio · bvr-studio.com">
+${ad ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ad.cliente}" crossorigin="anonymous"></script>` : ''}
 ${c.logo ? `<link rel="icon" href="${c.logo}">` : ''}
 <style>
 ${fontCss}
@@ -326,6 +329,11 @@ details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;pa
 summary{cursor:pointer;font-weight:700;padding:13px 0;list-style-position:outside}
 details p{color:var(--mut);padding-bottom:14px}
 footer{border-top:1px solid var(--line);padding:34px 0 110px}
+.pub{border-top:1px solid var(--line);padding:26px 0 30px}
+.pub small{display:block;text-align:center;color:var(--mut);font:600 11px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.pub ins{display:block;max-width:970px;min-height:90px;margin:0 auto}
+.pub:has(ins[data-ad-status="unfilled"]){display:none}
+.legal{font-size:13px!important}.legal a{color:var(--mut)}
 .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 .pie p{color:var(--mut);font-size:14px}
 .redes{display:flex;gap:10px}.redes a{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line)}.redes svg{width:20px;height:20px}
@@ -353,7 +361,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 110px}
 <main>
 ${S.join('\n')}
 </main>
-<footer><div class="w pie"><div><strong>${N}</strong><p>${c.direccion && f.ubicacion ? esc(c.direccion) + ' · ' : ''}© ${new Date().getFullYear()}</p>${marca ? '<p>Página creada con <a href="https://bvr-studio.com/" target="_blank" rel="noopener">BVR Studio</a></p>' : ''}</div>${redes ? `<div class="redes">${redes}</div>` : ''}</div></footer>
+${ad ? `<aside class="pub" aria-label="Publicidad"><div class="w"><small>Publicidad</small><ins class="adsbygoogle" data-ad-client="${ad.cliente}" data-ad-slot="${ad.bloque}" data-ad-format="auto" data-full-width-responsive="true"></ins></div></aside><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>` : ''}
+<footer><div class="w pie"><div><strong>${N}</strong><p>${c.direccion && f.ubicacion ? esc(c.direccion) + ' · ' : ''}© ${new Date().getFullYear()}</p>${marca ? '<p>Página creada con <a href="https://bvr-studio.com/" target="_blank" rel="noopener">BVR Studio</a></p>' : ''}${ad ? `<p class="legal"><a href="https://bvr-studio.com/privacidad/" target="_blank" rel="noopener">Privacidad y anuncios</a>${ad.reportar ? ` · <a href="${esc(ad.reportar)}" target="_blank" rel="noopener">Reportar esta página</a>` : ''}</p>` : ''}</div>${redes ? `<div class="redes">${redes}</div>` : ''}</div></footer>
 <div class="flot">${carrito ? `<button class="fbtn fcart" id="fcart" type="button" aria-label="Ver mi pedido">${I.cart}<b id="cuenta" hidden>0</b></button>` : ''}${f.flotante && wa ? `<a class="fbtn fwa" href="${esc(waLink('Hola ' + c.nombre + ', vi su página web'))}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${I.wa}</a>` : ''}</div>
 ${carrito ? `<div class="drawer" id="drawer" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dt"><div style="display:flex;align-items:center"><h2 id="dt">Mi pedido</h2><button class="dclose" id="dclose" type="button">Cerrar</button></div><div id="lineas"></div><p id="vacio" style="color:var(--mut)">Todavía no agregaste nada.</p><div class="total"><span>Total</span><span id="total">S/ 0.00</span></div><form class="form" id="f-ped"><label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="name"></label><label>Entrega o recojo<input name="entrega" maxlength="140" placeholder="Dirección o «recojo en tienda»"></label><button class="btn" type="submit">${I.wa}Enviar pedido por WhatsApp</button></form></div></div>` : ''}
 ${marca ? `<a class="bvr" href="https://bvr-studio.com/?ref=${encodeURIComponent(dispUrl)}" target="_blank" rel="noopener" title="Crea tu página gratis en bvr-studio.com">${BVR_SVG}Hecha con <b>BVR Studio</b></a>` : ''}
