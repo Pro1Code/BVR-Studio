@@ -2,7 +2,7 @@
 // Solo cambia los dos números de abajo cuando AdSense te los dé (la guía dice cuándo).
 export const ANUNCIOS = {
   cliente: 'ca-pub-9060856443480486',   // ID de editor: ca-pub- + 16 números
-  bloque: '0000000000',                 // data-ad-slot del bloque «BVR - pie de pagina»
+  bloque: '4070686375',                 // data-ad-slot del bloque «BVR - pie de pagina»
   // Páginas que NO deben mostrar anuncios (por ejemplo, si alguien publica algo que va contra las políticas
   // mientras decides si borrarla). Formato: 'usuario/titulo'
   sinAnuncios: [
