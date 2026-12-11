@@ -84,7 +84,7 @@ function pantallaAcceso(modo = 'entrar') {
   const crear = modo === 'crear';
   raiz.innerHTML = `<main class="acceso"><div class="acc-card">
   <div class="acc-top"><img src="/assets/img/logo-bvr.svg" alt="" width="48" height="48"><div><span>BVR Studio</span><small>Mi Página Web</small></div></div>
-  <div><h1>${crear ? 'Crea tu cuenta gratis' : 'Crea la página de tu negocio'}</h1><p class="sub" style="margin-top:8px">Elige tu rubro, activa funciones con un botón y publícala en bvr-studio.com. Sin tocar código.</p></div>
+  <div><h1>${crear ? 'Crea tu cuenta gratis' : 'Crea la página de tu negocio'}</h1><p class="sub" style="margin-top:8px">Elige tu rubro, activa funciones con un botón y publícala en bvr-studio.com. Sin tocar código.</p><p class="sub" style="margin-top:6px;font-size:13px">Es gratis: tu página muestra un anuncio discreto al final. <a href="/privacidad/" target="_blank" rel="noopener" style="color:inherit">Más información</a></p></div>
   ${MODO === 'demo' ? '<p class="demo">Modo demo: Firebase aún no está configurado. Puedes probar todo; se guarda solo en este navegador.</p>' : ''}
   <div class="prov"><button class="btn b-google" data-p="google" type="button">${IC.google}Continuar con Google</button><button class="btn b-github" data-p="github" type="button">${IC.github}Continuar con GitHub</button></div>
   <div class="sep">o con tu correo</div>
