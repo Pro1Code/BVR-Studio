@@ -1,11 +1,10 @@
-// Pega aquí la configuración de tu proyecto de Firebase
-// (Consola de Firebase → Configuración del proyecto → Tus apps → App web → SDK setup and configuration → Config).
-// Mientras apiKey esté vacío, el creador funciona en "modo demo" (todo se guarda solo en el navegador).
+// Configuración del proyecto de Firebase "bvr-studio".
+// Estos datos son públicos por diseño; la seguridad la ponen las reglas de Firestore (firestore.rules).
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDYBuzOKS8m_9TEG2RT4wEMnsHZtZhiz4g",
+  authDomain: "bvr-studio.firebaseapp.com",
+  projectId: "bvr-studio",
+  storageBucket: "bvr-studio.firebasestorage.app",
+  messagingSenderId: "142525662526",
+  appId: "1:142525662526:web:50e13df832ab0a3382586f"
 };
